@@ -35,10 +35,41 @@ input,textarea{width:100%;padding:11px 14px;margin-top:8px;border:1px solid var(
 .go{width:100%;background:#25d366;color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
 footer{background:#fff;border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
 footer img{height:24px;display:block;margin-bottom:8px}
+
+body{overflow-x:hidden}
+.bar{transition:box-shadow .3s}.bar.sc{box-shadow:0 6px 24px #0001}
+.bar img{transition:transform .4s}.bar img:hover{transform:rotate(-2deg) scale(1.05)}
+.hero{position:relative}
+.hero h1,.hero p,.hero .cta{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{animation-delay:.2s}.hero .cta{animation-delay:.4s;margin-top:22px;display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:700;transition:transform .2s}
+.hero .cta:hover{transform:translateY(-3px) scale(1.04)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero h1 em{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 90%/0 .45em;animation:sweep 1s .7s forwards;padding:0 .05em}
+@keyframes sweep{to{background-size:100% 100%}}
+.blob{position:absolute;border-radius:50%;background:var(--accent);opacity:.55;z-index:-1;animation:float 7s ease-in-out infinite}
+.b1{width:180px;height:180px;right:4%;top:30px}.b2{width:70px;height:70px;right:24%;top:210px;animation-delay:-3s;background:var(--ink);opacity:.12}.b3{width:110px;height:110px;right:0;top:250px;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(12deg)}}
+.marq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1deg);margin:20px -10px}
+.marq div{display:inline-block;animation:slide 18s linear infinite;font-weight:800;letter-spacing:.2em}
+.marq b{color:var(--accent);margin:0 18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .25s;transition-delay:calc(var(--i)*80ms)}
+.rv.in{opacity:1;transform:none}
+.rv.in:hover{transform:translateY(-8px);box-shadow:0 18px 36px #0002;transition-delay:0s}
+.ph{background:linear-gradient(120deg,#ffdd57,#fff3b8,#ffdd57);background-size:250% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.ph b{transition:transform .4s}.card:hover .ph b{transform:scale(1.4) rotate(-8deg)}
+.ph img{transition:transform .5s}.card:hover .ph img{transform:scale(1.08)}
+.add{transition:transform .15s,background .3s}.add:hover{transform:scale(1.06)}.add:active{transform:scale(.92)}.add.ok{background:#25d366;color:#fff}
+.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.5)}}
+.cartbtn.bump{animation:bump .4s}
+.item{animation:rise .35s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1,.hero p,.hero .cta,.rv{opacity:1;transform:none}.hero h1 em{background-size:100% 100%}}
 </style></head><body>
 <div class="bar"><div class="wrap"><img src="logo.png" alt="Toormount"><button class="cartbtn" id="open">Cart<span id="count">0</span></button></div></div>
-<div class="wrap hero"><h1>Build. Test. <em>Camp.</em></h1><p>Outdoor and camping gear, designed and 3D-printed in-house. Order in a minute, we confirm on WhatsApp.</p></div>
-<div class="wrap"><h2>Shop</h2><div class="grid" id="grid"></div></div>
+<div class="wrap hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><h1>Build. Test. <em>Camp.</em></h1><p>Outdoor and camping gear, designed and 3D-printed in-house. Order in a minute, we confirm on WhatsApp.</p><a class="cta" href="#shop">Shop now ↓</a></div>
+<div class="marq"><div>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b></div></div>
+<div class="wrap" id="shop"><h2>Shop</h2><div class="grid" id="grid"></div></div>
 <footer><div class="wrap"><img src="logo.png" alt="Toormount">© 2026 Toormount. Build. Test. Camp.</div></footer>
 <div id="shade"></div>
 <aside id="drawer"><div class="row"><h2 style="margin:0">Your cart</h2><button class="add" id="close">Close</button></div>
@@ -52,7 +83,11 @@ footer img{height:24px;display:block;margin-bottom:8px}
 const $=id=>document.getElementById(id), money=n=>STORE.currency+n.toLocaleString("en-IN");
 let cart={};try{cart=JSON.parse(localStorage.getItem("tm_cart")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("tm_cart",JSON.stringify(cart))}catch(e){}};
-$("grid").innerHTML=PRODUCTS.map(p=>`<div class="card"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}">`:`<b>${p.name[0]}</b>`}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><div class="row"><span class="price">${money(p.price)}</span><button class="add" data-id="${p.id}">Add</button></div></div></div>`).join("");
+$("grid").innerHTML=PRODUCTS.map(p=>`<div class="card rv" style="--i:${PRODUCTS.indexOf(p)%4}"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}">`:`<b>${p.name[0]}</b>`}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><div class="row"><span class="price">${money(p.price)}</span><button class="add" data-id="${p.id}">Add</button></div></div></div>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>document.querySelector(".bar").classList.toggle("sc",scrollY>10));
+const bump=el=>{el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")};
 const find=id=>PRODUCTS.find(p=>p.id===id);
 function render(){
   const ids=Object.keys(cart).filter(i=>find(i)&&cart[i]>0);
@@ -62,7 +97,7 @@ function render(){
 }
 document.addEventListener("click",e=>{
   const t=e.target;
-  if(t.classList.contains("add")&&t.dataset.id){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;render();document.body.classList.add("open")}
+  if(t.classList.contains("add")&&t.dataset.id){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;render();bump($("open"));t.classList.add("ok");t.textContent="Added ✓";setTimeout(()=>{t.classList.remove("ok");t.textContent="Add"},1100)}
   if(t.dataset.d){cart[t.dataset.id]+=+t.dataset.d;if(cart[t.dataset.id]<1)delete cart[t.dataset.id];render()}
 });
 $("open").onclick=()=>document.body.classList.add("open");
