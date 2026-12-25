@@ -2,7 +2,7 @@
 const STORE = {
   name: "Toormount",
   tagline: "Build. Test. Camp.",
-  whatsapp: "919999999999", // your number: country code + number, no + or spaces
+  whatsapp: "919870708518", // your number: country code + number, no + or spaces
   currency: "₹"
 };
 const PRODUCTS = [
