@@ -64,12 +64,36 @@ body{overflow-x:hidden}
 .bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.5)}}
 .cartbtn.bump{animation:bump .4s}
 .item{animation:rise .35s both}
+
+/* Refresh — fresh air */
+:root{--bg:#eef7f1;--card:#ffffff;--text:#10231c;--muted:#4c665c;--accent:#ffd84d;--ink:#0d3b2e;--line:#cfe5d8;--mint:#bfe8d2;--sky:#dff3ff}
+body{background:linear-gradient(180deg,#dff3ff 0,#eef7f1 420px,#f7fbf7 100%)}
+.bar{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff}
+.hero{padding:84px 0 56px}
+.hero h1{color:var(--ink)}
+.hero p{font-size:1.18rem}
+.blob{filter:blur(2px)}
+.b1{background:#8fd8b6;opacity:.65}.b2{background:#ffd84d;opacity:.8}.b3{background:#9fd8ff;opacity:.65}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;color:var(--ink);box-shadow:0 8px 20px #0d3b2e14}
+.marq{background:var(--ink);border-radius:0}
+h2{color:var(--ink);font-size:2rem;letter-spacing:-.02em}
+.card{border-radius:24px;border:1px solid #ffffff;box-shadow:0 14px 34px #0d3b2e14}
+.ph{background:linear-gradient(135deg,#bfe8d2,#dff3ff 55%,#fff3b8)}
+.price{color:var(--ink);font-size:1.08rem}
+.add{background:var(--ink);color:#fff}
+.add:hover{background:#145943}
+footer{background:var(--ink);color:#cfe5d8;border:0}
+footer img{filter:brightness(0) invert(1)}
+#drawer{border-radius:28px 0 0 28px}
+.go{box-shadow:0 12px 26px #25d36644}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1,.hero p,.hero .cta,.rv{opacity:1;transform:none}.hero h1 em{background-size:100% 100%}}
 </style></head><body>
 <div class="bar"><div class="wrap"><img src="logo.png" alt="Toormount"><button class="cartbtn" id="open">Cart<span id="count">0</span></button></div></div>
-<div class="wrap hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><h1>Build. Test. <em>Camp.</em></h1><p>Outdoor and camping gear, designed and 3D-printed in-house. Order in a minute, we confirm on WhatsApp.</p><a class="cta" href="#shop">Shop now ↓</a></div>
+<div class="wrap hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><h1>Build. Test. <em>Camp.</em></h1><p>Outdoor and camping gear, designed and 3D-printed in-house. Order in a minute, we confirm on WhatsApp.</p><a class="cta" href="#shop">Shop now ↓</a><div class="badges"><span>🌿 Designed in Mumbai</span><span>🖨️ 3D-printed in-house</span><span>💬 Order on WhatsApp</span></div></div>
 <div class="marq"><div>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b></div></div>
-<div class="wrap" id="shop"><h2>Shop</h2><div class="grid" id="grid"></div></div>
+<div class="wrap" id="shop"><h2>Fresh from the printer</h2><div class="grid" id="grid"></div></div>
 <footer><div class="wrap"><img src="logo.png" alt="Toormount">© 2026 Toormount. Build. Test. Camp.</div></footer>
 <div id="shade"></div>
 <aside id="drawer"><div class="row"><h2 style="margin:0">Your cart</h2><button class="add" id="close">Close</button></div>
