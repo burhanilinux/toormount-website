@@ -26,13 +26,13 @@ h2{margin:40px 0 18px}
 .row{display:flex;justify-content:space-between;align-items:center}.price{font-weight:700}
 .add{background:var(--accent);color:#16181a;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 #shade{position:fixed;inset:0;background:#0006;display:none;z-index:9}
-#drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:10;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;padding:20px;overflow:auto}
-body.open #drawer{transform:none}body.open #shade{display:block}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:10;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column;padding:20px;overflow:auto}
+body.open{overflow:hidden}body.open #drawer{transform:none;visibility:visible;transition:transform .25s}body.open #shade{display:block}
 .item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
 input,textarea{width:100%;padding:11px 14px;margin-top:8px;border:1px solid var(--line);border-radius:12px;font:inherit}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin:14px 0}
-.go{width:100%;background:#25d366;color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+.go{width:100%;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
 footer{background:#fff;border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
 footer img{height:24px;display:block;margin-bottom:8px}
 
@@ -60,79 +60,83 @@ body{overflow-x:hidden}
 @keyframes shine{to{background-position:-250% 0}}
 .ph b{transition:transform .4s}.card:hover .ph b{transform:scale(1.4) rotate(-8deg)}
 .ph img{transition:transform .5s}.card:hover .ph img{transform:scale(1.08)}
-.add{transition:transform .15s,background .3s}.add:hover{transform:scale(1.06)}.add:active{transform:scale(.92)}.add.ok{background:#25d366;color:#fff}
+.add{transition:transform .15s,background .3s}.add:hover{transform:scale(1.06)}.add:active{transform:scale(.92)}.add.ok{background:#25d366;color:#fff}.add:disabled{background:#ddd;color:#777;cursor:not-allowed;transform:none}.go:disabled{opacity:.6}
 .bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.5)}}
 .cartbtn.bump{animation:bump .4s}
 .item{animation:rise .35s both}
-
-/* Refresh — fresh air */
-:root{--bg:#eef7f1;--card:#ffffff;--text:#10231c;--muted:#4c665c;--accent:#ffd84d;--ink:#0d3b2e;--line:#cfe5d8;--mint:#bfe8d2;--sky:#dff3ff}
-body{background:linear-gradient(180deg,#dff3ff 0,#eef7f1 420px,#f7fbf7 100%)}
-.bar{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff}
-.hero{padding:84px 0 56px}
-.hero h1{color:var(--ink)}
-.hero p{font-size:1.18rem}
-.blob{filter:blur(2px)}
-.b1{background:#8fd8b6;opacity:.65}.b2{background:#ffd84d;opacity:.8}.b3{background:#9fd8ff;opacity:.65}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;color:var(--ink);box-shadow:0 8px 20px #0d3b2e14}
-.marq{background:var(--ink);border-radius:0}
-h2{color:var(--ink);font-size:2rem;letter-spacing:-.02em}
-.card{border-radius:24px;border:1px solid #ffffff;box-shadow:0 14px 34px #0d3b2e14}
-.ph{background:linear-gradient(135deg,#bfe8d2,#dff3ff 55%,#fff3b8)}
-.price{color:var(--ink);font-size:1.08rem}
-.add{background:var(--ink);color:#fff}
-.add:hover{background:#145943}
-footer{background:var(--ink);color:#cfe5d8;border:0}
-footer img{filter:brightness(0) invert(1)}
-#drawer{border-radius:28px 0 0 28px}
-.go{box-shadow:0 12px 26px #25d36644}
-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1,.hero p,.hero .cta,.rv{opacity:1;transform:none}.hero h1 em{background-size:100% 100%}}
 </style></head><body>
-<div class="bar"><div class="wrap"><img src="logo.png" alt="Toormount"><button class="cartbtn" id="open">Cart<span id="count">0</span></button></div></div>
-<div class="wrap hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><h1>Build. Test. <em>Camp.</em></h1><p>Outdoor and camping gear, designed and 3D-printed in-house. Order in a minute, we confirm on WhatsApp.</p><a class="cta" href="#shop">Shop now ↓</a><div class="badges"><span>🌿 Designed in Mumbai</span><span>🖨️ 3D-printed in-house</span><span>💬 Order on WhatsApp</span></div></div>
-<div class="marq"><div>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b></div></div>
-<div class="wrap" id="shop"><h2>Fresh from the printer</h2><div class="grid" id="grid"></div></div>
+<div class="bar"><div class="wrap"><img src="logo.png" alt="Toormount"><button class="cartbtn" id="open" aria-label="Open cart">Cart<span id="count">0</span></button></div></div>
+<div class="wrap hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><h1>Build. Test. <em>Camp.</em></h1><p>Outdoor and camping gear, designed and 3D-printed in-house. Pay online with UPI, cards or netbanking.</p><a class="cta" href="#shop">Shop now ↓</a></div>
+<div class="marq"><div>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b>BUILD<b>●</b>TEST<b>●</b>CAMP<b>●</b></div></div>
+<div class="wrap" id="shop"><h2>Shop</h2><div class="grid" id="grid"></div></div>
 <footer><div class="wrap"><img src="logo.png" alt="Toormount">© 2026 Toormount. Build. Test. Camp.</div></footer>
 <div id="shade"></div>
-<aside id="drawer"><div class="row"><h2 style="margin:0">Your cart</h2><button class="add" id="close">Close</button></div>
+<aside id="drawer" aria-label="Shopping cart"><div class="row"><h2 style="margin:0">Your cart</h2><button class="add" id="close">Close</button></div>
 <div id="items"></div>
 <div class="total"><span>Total</span><span id="total"></span></div>
 <input id="n" placeholder="Your name"><input id="p" placeholder="Phone number" inputmode="tel"><textarea id="a" rows="3" placeholder="Delivery address"></textarea>
-<p style="color:var(--muted);font-size:.85rem">Tapping the button opens WhatsApp with your order. Payment details are shared there.</p>
-<button class="go" id="send">Order on WhatsApp</button></aside>
-<script src="products.js"></script>
+<p style="color:var(--muted);font-size:.85rem">Pay securely with UPI, cards or netbanking via Razorpay.</p>
+<button class="go" id="pay">Pay now</button></aside>
+<script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id), money=n=>STORE.currency+n.toLocaleString("en-IN");
-let cart={};try{cart=JSON.parse(localStorage.getItem("tm_cart")||"{}")}catch(e){}
+let PRODUCTS=[],cart={};
+try{cart=JSON.parse(localStorage.getItem("tm_cart")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("tm_cart",JSON.stringify(cart))}catch(e){}};
-$("grid").innerHTML=PRODUCTS.map(p=>`<div class="card rv" style="--i:${PRODUCTS.indexOf(p)%4}"><div class="ph">${p.image?`<img src="${p.image}" alt="${p.name}">`:`<b>${p.name[0]}</b>`}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><div class="row"><span class="price">${money(p.price)}</span><button class="add" data-id="${p.id}">Add</button></div></div></div>`).join("");
+const find=id=>PRODUCTS.find(p=>p.id===id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 addEventListener("scroll",()=>document.querySelector(".bar").classList.toggle("sc",scrollY>10));
 const bump=el=>{el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")};
-const find=id=>PRODUCTS.find(p=>p.id===id);
+function showGrid(){
+  $("grid").innerHTML=PRODUCTS.map((p,i)=>`<div class="card rv" style="--i:${i%4}"><div class="ph">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<b>${esc(p.name[0])}</b>`}</div><div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}${p.stock>0&&p.stock<=3?` <b>Only ${p.stock} left</b>`:""}</p><div class="row"><span class="price">${money(p.price)}</span>${p.stock>0?`<button class="add" data-id="${p.id}">Add</button>`:`<button class="add" disabled>Sold out</button>`}</div></div></div>`).join("");
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
 function render(){
-  const ids=Object.keys(cart).filter(i=>find(i)&&cart[i]>0);
+  const ids=Object.keys(cart).filter(i=>find(i)&&find(i).stock>0);
+  ids.forEach(i=>{cart[i]=Math.min(cart[i],find(i).stock)});
   $("count").textContent=ids.reduce((s,i)=>s+cart[i],0);
-  $("items").innerHTML=ids.length?ids.map(i=>`<div class="item"><div>${find(i).name}<br><small>${money(find(i).price)}</small></div><div class="qty"><button data-d="-1" data-id="${i}">−</button> ${cart[i]} <button data-d="1" data-id="${i}">+</button></div></div>`).join(""):"<p>Your cart is empty.</p>";
+  $("items").innerHTML=ids.length?ids.map(i=>`<div class="item"><div>${esc(find(i).name)}<br><small>${money(find(i).price)}</small></div><div class="qty"><button data-d="-1" data-id="${i}">−</button> ${cart[i]} <button data-d="1" data-id="${i}">+</button></div></div>`).join(""):"<p>Your cart is empty.</p>";
   $("total").textContent=money(ids.reduce((s,i)=>s+cart[i]*find(i).price,0));save();
 }
+async function load(){
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/products?select=id,name,description,price_inr,stock,image&active=eq.true&order=sort`,{headers:{apikey:SUPABASE_ANON_KEY}});
+    if(!r.ok)throw 0;
+    PRODUCTS=(await r.json()).map(p=>({id:p.id,name:p.name,desc:p.description||"",price:p.price_inr,stock:p.stock,image:p.image||""}));
+    showGrid();render();
+  }catch(e){$("grid").innerHTML="<p>Could not load products. Please refresh the page.</p>"}
+}
 document.addEventListener("click",e=>{
-  const t=e.target;
-  if(t.classList.contains("add")&&t.dataset.id){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;render();bump($("open"));t.classList.add("ok");t.textContent="Added ✓";setTimeout(()=>{t.classList.remove("ok");t.textContent="Add"},1100)}
-  if(t.dataset.d){cart[t.dataset.id]+=+t.dataset.d;if(cart[t.dataset.id]<1)delete cart[t.dataset.id];render()}
+  const t=e.target,id=t.dataset.id;
+  if(t.classList.contains("add")&&id){
+    if((cart[id]||0)>=find(id).stock){t.textContent="Max in stock";setTimeout(()=>t.textContent="Add",1100);return}
+    cart[id]=(cart[id]||0)+1;render();bump($("open"));t.classList.add("ok");t.textContent="Added ✓";setTimeout(()=>{t.classList.remove("ok");t.textContent="Add"},1100);
+  }
+  if(t.dataset.d){const n=cart[id]+ +t.dataset.d;if(n<1)delete cart[id];else if(n<=find(id).stock)cart[id]=n;render()}
 });
+addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("open")});
 $("open").onclick=()=>document.body.classList.add("open");
 $("close").onclick=$("shade").onclick=()=>document.body.classList.remove("open");
-$("send").onclick=()=>{
-  const ids=Object.keys(cart).filter(i=>find(i));
-  if(!ids.length)return alert("Your cart is empty.");
-  if(!$("n").value.trim()||!$("p").value.trim()||!$("a").value.trim())return alert("Please fill in name, phone and address.");
-  const total=ids.reduce((s,i)=>s+cart[i]*find(i).price,0);
-  const msg=`New ${STORE.name} order\n\n`+ids.map(i=>`${cart[i]} x ${find(i).name} - ${money(cart[i]*find(i).price)}`).join("\n")+`\n\nTotal: ${money(total)}\n\nName: ${$("n").value}\nPhone: ${$("p").value}\nAddress: ${$("a").value}`;
-  window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+const loadRzp=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=ok;s.onerror=()=>no(new Error("Could not load the payment window."));document.head.appendChild(s)});
+$("pay").onclick=async()=>{
+  const items=Object.keys(cart).filter(find).map(id=>({id,qty:cart[id]}));
+  const name=$("n").value.trim(),phone=$("p").value.trim(),address=$("a").value.trim();
+  if(!items.length)return alert("Your cart is empty.");
+  if(!name||!phone||address.length<10)return alert("Please fill in your name, phone and full delivery address.");
+  const btn=$("pay"),reset=()=>{btn.disabled=false;btn.textContent="Pay now"};
+  btn.disabled=true;btn.textContent="Please wait…";
+  try{
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-order`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY},body:JSON.stringify({items,name,phone,address})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"Could not start the payment.");
+    await loadRzp();
+    new Razorpay({key:d.key_id,order_id:d.razorpay_order_id,amount:d.amount*100,currency:"INR",name:STORE.name,description:"Toormount order",prefill:{name,contact:phone},theme:{color:"#ffdd57"},
+      handler:()=>{cart={};render();reset();document.body.classList.remove("open");alert("Payment received. Thank you! We will contact you on your phone number to confirm delivery.");load()},
+      modal:{ondismiss:()=>{reset();load()}}}).open();
+  }catch(err){alert(err.message);reset();load()}
 };
-render();
-</script></body></html>
+load();
+</script>
+</body></html>
